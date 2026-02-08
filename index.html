@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberAware | Prototype</title>
+  <meta name="description" content="CyberAware - Cybersecurity awareness website for students (prototype). No data collection." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#111a2e;
+      --panel2:#0f1730;
+      --text:#e7eefc;
+      --muted:#b8c5e6;
+      --accent:#4ea1ff;
+      --border:rgba(255,255,255,.12);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+    a{ color:var(--accent); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+    .container{ width:min(1100px, 92%); margin:0 auto; }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(11,18,32,.92);
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .brand .title{ font-weight:800; letter-spacing:.3px; }
+    .brand .tag{ color:var(--muted); font-size:12px; }
+
+    nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+    nav a{
+      border:1px solid var(--border);
+      padding:8px 10px;
+      border-radius:12px;
+      background:rgba(255,255,255,.03);
+      font-size:14px;
+      white-space:nowrap;
+    }
+
+    .hero{
+      padding:28px 0 18px;
+    }
+    .hero h1{
+      margin:0 0 10px;
+      font-size:32px;
+      line-height:1.2;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      max-width:850px;
+    }
+
+    .notice{
+      margin:14px 0 0;
+      border:1px solid rgba(78,161,255,.35);
+      background:rgba(78,161,255,.10);
+      padding:12px 14px;
+      border-radius:14px;
+      color:var(--text);
+      font-size:14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12, 1fr);
+      gap:14px;
+      margin:18px 0 24px;
+    }
+    .card{
+      grid-column:span 6;
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+    }
+    .card h3{ margin:0 0 8px; font-size:18px; }
+    .card p{ margin:0 0 12px; color:var(--muted); }
+    .btn{
+      display:inline-block;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(78,161,255,.4);
+      background:rgba(78,161,255,.12);
+      font-size:14px;
+    }
+
+    section{
+      scroll-margin-top: 88px;
+      margin:22px 0;
+    }
+    .sectionBox{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:18px;
+    }
+    .sectionBox h2{
+      margin:0 0 10px;
+      font-size:22px;
+    }
+    .sectionBox p{ margin:0 0 12px; color:var(--muted); }
+    .sectionBox h3{
+      margin:18px 0 8px;
+      font-size:16px;
+      color:var(--text);
+    }
+    ul{ margin:8px 0 0 18px; color:var(--muted); }
+    li{ margin:6px 0; }
+
+    .twoCol{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .mini{
+      background:var(--panel2);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+    }
+    .mini h3{ margin:0 0 6px; }
+    .mini p{ margin:0; color:var(--muted); }
+
+    footer{
+      border-top:1px solid var(--border);
+      padding:16px 0;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:28px;
+    }
+
+    @media (max-width:820px){
+      .hero h1{ font-size:26px; }
+      .card{ grid-column:span 12; }
+      .twoCol{ grid-template-columns: 1fr; }
+      nav a{ font-size:13px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="title">CyberAware</div>
+        <div class="tag">Cybersecurity awareness website for students (prototype)</div>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#threats">Threats</a>
+        <a href="#protection">Protection</a>
+        <a href="#resources">Resources</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <h1>Learn how to stay safe online</h1>
+      <p>
+        CyberAware is an informational website built for students. It explains common online threats, simple ways to protect yourself,
+        and provides links to trusted UK resources. This prototype does not collect personal data and does not require login.
+      </p>
+
+      <div class="notice">
+        <strong>Prototype notice:</strong> This site is a prototype for a final year project. Content will be expanded and refined based on feedback.
+      </div>
+
+      <div class="grid" aria-label="Quick links">
+        <div class="card">
+          <h3>Start with threats</h3>
+          <p>Understand how attacks work, warning signs, and what to do next.</p>
+          <a class="btn" href="#threats">Go to Threats</a>
+        </div>
+        <div class="card">
+          <h3>Best practices</h3>
+          <p>Simple habits that reduce risk across accounts, devices, and social media.</p>
+          <a class="btn" href="#protection">Go to Protection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREATS -->
+    <section id="threats">
+      <div class="sectionBox">
+        <h2>Common Threats</h2>
+        <p>
+          This section explains common cyber threats students may face. Each topic includes a simple definition, how it works,
+          warning signs, and practical prevention tips.
+        </p>
+
+        <div class="twoCol">
+          <div class="mini">
+            <h3>Phishing</h3>
+            <p>Fake messages that try to trick you into giving away passwords or personal information.</p>
+            <p><a href="#phishing">Read phishing guidance →</a></p>
+          </div>
+          <div class="mini">
+            <h3>Malware</h3>
+            <p>Malicious software that can steal data, damage devices, or spy on you.</p>
+            <p><a href="#malware">Read malware guidance →</a></p>
+          </div>
+          <div class="mini">
+            <h3>Password Attacks</h3>
+            <p>Weak or reused passwords can lead to account takeover and identity theft.</p>
+            <p><a href="#passwords">Read password safety →</a></p>
+          </div>
+          <div class="mini">
+            <h3>Social Engineering</h3>
+            <p>Manipulating people into sharing information or giving access.</p>
+            <p><a href="#social">Read social engineering →</a></p>
+          </div>
+        </div>
+
+        <!-- PHISHING -->
+        <div class="sectionBox" id="phishing" style="margin-top:16px;">
+          <h2>Phishing</h2>
+          <p>Phishing is when attackers send fake emails, texts, or messages pretending to be a trusted organisation or person.</p>
+
+          <h3>How it works</h3>
+          <ul>
+            <li>You receive a message like “Your account will be suspended” or “Payment failed”.</li>
+            <li>The message pressures you to click a link or open an attachment.</li>
+            <li>The link leads to a fake login page or installs malicious files.</li>
+          </ul>
+
+          <h3>Warning signs</h3>
+          <ul>
+            <li>Urgent wording: “Act now”, “Last chance”, “Immediate action required”.</li>
+            <li>Odd sender address or slightly misspelled domain name.</li>
+            <li>Links that don’t match the real website.</li>
+          </ul>
+
+          <h3>How to protect yourself</h3>
+          <ul>
+            <li>Don’t click links in unexpected messages—type the website address yourself.</li>
+            <li>Check sender addresses carefully.</li>
+            <li>Enable 2-factor authentication (2FA) on key accounts.</li>
+          </ul>
+
+          <p class="small"><a href="#threats">Back to Threats</a></p>
+        </div>
+
+        <!-- MALWARE -->
+        <div class="sectionBox" id="malware" style="margin-top:16px;">
+          <h2>Malware</h2>
+          <p>Malware is software designed to harm your device or steal information, such as passwords or banking details.</p>
+
+          <h3>Common types</h3>
+          <ul>
+            <li>Spyware (tracks activity)</li>
+            <li>Ransomware (locks files and demands payment)</li>
+            <li>Trojans (pretend to be legitimate apps)</li>
+          </ul>
+
+          <h3>How it spreads</h3>
+          <ul>
+            <li>Downloading cracked software or unknown files.</li>
+            <li>Clicking unsafe ads, links, or attachments.</li>
+            <li>Using untrusted USB devices.</li>
+          </ul>
+
+          <h3>How to reduce risk</h3>
+          <ul>
+            <li>Only download from official sources.</li>
+            <li>Keep your device and apps updated.</li>
+            <li>Use security tools where appropriate and run scans.</li>
+          </ul>
+
+          <p class="small"><a href="#threats">Back to Threats</a></p>
+        </div>
+
+        <!-- PASSWORDS -->
+        <div class="sectionBox" id="passwords" style="margin-top:16px;">
+          <h2>Password Safety</h2>
+          <p>Passwords protect your accounts. Weak or reused passwords make it easy for attackers to take over accounts.</p>
+
+          <h3>Common mistakes</h3>
+          <ul>
+            <li>Reusing passwords across multiple sites.</li>
+            <li>Using short passwords or personal info (name, birthday, pet name).</li>
+            <li>Sharing passwords in messages or writing them in visible places.</li>
+          </ul>
+
+          <h3>Better practice</h3>
+          <ul>
+            <li>Use long passwords (12+ characters).</li>
+            <li>Use a different password for every important account.</li>
+            <li>Turn on 2FA wherever possible.</li>
+          </ul>
+
+          <p class="small"><a href="#threats">Back to Threats</a></p>
+        </div>
+
+        <!-- SOCIAL ENGINEERING -->
+        <div class="sectionBox" id="social" style="margin-top:16px;">
+          <h2>Social Engineering</h2>
+          <p>Social engineering is when attackers manipulate people into giving access or sharing sensitive information.</p>
+
+          <h3>Examples</h3>
+          <ul>
+            <li>Someone pretending to be university IT support asking for a login code.</li>
+            <li>“You won a prize” messages that ask for personal details.</li>
+            <li>Fake delivery messages that lead to scam pages.</li>
+          </ul>
+
+          <h3>How to protect yourself</h3>
+          <ul>
+            <li>Verify requests using official channels (e.g., university website/contact).</li>
+            <li>Never share one-time codes or passwords.</li>
+            <li>Take your time—attackers rely on pressure and urgency.</li>
+          </ul>
+
+          <p class="small"><a href="#threats">Back to Threats</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTECTION -->
+    <section id="protection">
+      <div class="sectionBox">
+        <h2>Protection & Best Practices</h2>
+        <p>Simple habits that reduce risk across accounts, devices, and everyday browsing.</p>
+
+        <div class="twoCol">
+          <div class="mini">
+            <h3>Account security</h3>
+            <ul>
+              <li>Use long, unique passwords.</li>
+              <li>Enable 2FA on email and social media.</li>
+              <li>Be careful with password reset emails you didn’t request.</li>
+            </ul>
+          </div>
+
+          <div class="mini">
+            <h3>Device safety</h3>
+            <ul>
+              <li>Keep your phone/laptop updated.</li>
+              <li>Install apps only from trusted sources.</li>
+              <li>Use basic security tools where needed.</li>
+            </ul>
+          </div>
+
+          <div class="mini">
+            <h3>Safe browsing</h3>
+            <ul>
+              <li>Check for HTTPS (padlock).</li>
+              <li>Avoid clicking unknown links.</li>
+              <li>Be careful on public Wi-Fi.</li>
+            </ul>
+          </div>
+
+          <div class="mini">
+            <h3>Social media privacy</h3>
+            <ul>
+              <li>Review privacy settings regularly.</li>
+              <li>Limit personal info in bios and posts.</li>
+              <li>Watch for impersonation and fake giveaways.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <div class="sectionBox">
+        <h2>Trusted UK Resources</h2>
+        <p>External links to reliable UK sources for further learning and reporting.</p>
+
+        <div class="twoCol">
+          <div class="mini">
+            <h3>NCSC (Individuals & Families)</h3>
+            <p>Official UK guidance on staying secure online.</p>
+            <p><a href="https://www.ncsc.gov.uk/section/information-for/individuals-families" target="_blank" rel="noreferrer">Open NCSC guidance</a></p>
+          </div>
+
+          <div class="mini">
+            <h3>Action Fraud</h3>
+            <p>UK’s national reporting centre for fraud and cyber crime.</p>
+            <p><a href="https://www.actionfraud.police.uk/" target="_blank" rel="noreferrer">Open Action Fraud</a></p>
+          </div>
+
+          <div class="mini">
+            <h3>Get Safe Online</h3>
+            <p>Practical cyber safety advice in simple language.</p>
+            <p><a href="https://www.getsafeonline.org/" target="_blank" rel="noreferrer">Open Get Safe Online</a></p>
+          </div>
+
+          <div class="mini">
+            <h3>Which? Scam alerts</h3>
+            <p>Consumer guidance and scam warnings.</p>
+            <p><a href="https://www.which.co.uk/consumer-rights/scams" target="_blank" rel="noreferrer">Open Which? scams</a></p>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:14px;">
+          Tip: In your IPD, mention that you intentionally use trusted sources to reduce misinformation risk.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sectionBox">
+        <h2>About CyberAware</h2>
+        <p>
+          CyberAware is a student-focused cybersecurity awareness website developed as a prototype for a final year computing project.
+          The goal is to present clear explanations of common threats and practical advice for safer online behaviour.
+        </p>
+
+        <h3>Privacy statement</h3>
+        <p class="small">
+          This prototype does not collect personal data, does not use cookies for tracking, and does not require users to create accounts.
+          It is purely informational.
+        </p>
+
+        <h3>Prototype status</h3>
+        <ul>
+          <li>Core structure and navigation are implemented.</li>
+          <li>Threat pages and resources are drafted and will be expanded.</li>
+          <li>Responsive layout is included and will be refined during development.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      CyberAware Prototype • Educational use only • No personal data collected
+    </div>
+  </footer>
+</body>
+</html>
